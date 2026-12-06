@@ -52,6 +52,52 @@ final class MachineActions {
         }
         return 0;
     }
+    // Generic, synchronous world-storage primitives. C supplies the complete exchange plan.
+    static NativeCore.PrimitiveHost primitives(ServerLevel level) {
+        return new NativeCore.PrimitiveHost() {
+            private ItemStack token(int token) {
+                return switch(token) {
+                    case NativeCore.TOKEN_EMPTY_BOTTLE -> new ItemStack(net.minecraft.world.item.Items.GLASS_BOTTLE);
+                    case NativeCore.TOKEN_XP_BOTTLE -> new ItemStack(net.minecraft.world.item.Items.EXPERIENCE_BOTTLE);
+                    default -> ItemStack.EMPTY;
+                };
+            }
+            public int query(int op,int x,int y,int z,int slot,int token,int amount) {
+                BlockPos pos=new BlockPos(x,y,z);
+                if(op==NativeCore.Q_FLUID_DRAIN) {
+                    var t=tank(level,pos);
+                    return t==null||token!=NativeCore.TOKEN_XP_FLUID||amount<=0?0:t.quote(2,TankEntity.XP,amount,amount);
+                }
+                var c=container(level,pos);
+                if(c==null)return -1;
+                if(op==NativeCore.Q_INVENTORY_SIZE)return c.getContainerSize();
+                var item=token(token);
+                if(slot<0||slot>=c.getContainerSize()||item.isEmpty())return -1;
+                var old=c.getItem(slot);
+                if(op==NativeCore.Q_SLOT_COUNT)return old.is(item.getItem())?old.getCount():0;
+                if(op==NativeCore.Q_SLOT_ROOM) {
+                    if(!c.canPlaceItem(slot,item)||!old.isEmpty()&&!ItemStack.isSameItemSameComponents(old,item))return 0;
+                    return Math.max(0,Math.min(c.getMaxStackSize(),item.getMaxStackSize())-old.getCount());
+                }
+                return -1;
+            }
+            public int exchange(int[] a) {
+                if(a.length!=14||a[3]==a[6]||a[5]<=0||a[8]<=0||a[13]<=0)return -1;
+                if(query(NativeCore.Q_SLOT_COUNT,a[0],a[1],a[2],a[3],a[4],a[5])<a[5]||
+                   query(NativeCore.Q_SLOT_ROOM,a[0],a[1],a[2],a[6],a[7],a[8])<a[8]||
+                   query(NativeCore.Q_FLUID_DRAIN,a[9],a[10],a[11],0,a[12],a[13])!=a[13])return 0;
+                var c=container(level,new BlockPos(a[0],a[1],a[2]));
+                var t=tank(level,new BlockPos(a[9],a[10],a[11]));
+                // Only vanilla chest/barrel and our tank, on the server thread. Prepare copies before mutation.
+                if(c==null||t==null)return 0;
+                var source=c.getItem(a[3]).copy();source.shrink(a[5]);
+                var dest=c.getItem(a[6]).copy();
+                if(dest.isEmpty())dest=token(a[7]).copyWithCount(a[8]);else dest.grow(a[8]);
+                if(t.change(2,a[12],a[13],a[13])!=a[13])return 0;
+                c.setItem(a[3],source.isEmpty()?ItemStack.EMPTY:source);c.setItem(a[6],dest);c.setChanged();return 1;
+            }
+        };
+    }
     static int run(ServerLevel l,BlockPos origin,BlockPos p,int op,int dx,int dy,int dz,double quantity) {
         switch(op) {
             case NativeCore.HEAL_PLAYER: {
@@ -63,18 +109,6 @@ final class MachineActions {
             }
             case NativeCore.SCAFFOLD_DECAY:
                 return l.getRandom().nextInt((int)quantity)==0&&l.destroyBlock(p,true)?1:0;
-            case NativeCore.BOTTLE_XP: {
-                var t=tank(l,origin.below()); var c=container(l,origin.above()); int n=(int)quantity;
-                if(t==null||c==null||t.quote(2,TankEntity.XP,n,n)!=n)return 0;
-                for(int i=0;i<c.getContainerSize();i++) {
-                    if(!c.getItem(i).is(net.minecraft.world.item.Items.GLASS_BOTTLE))continue;
-                    // Reserve a destination before consuming either input.
-                    ItemStack one=new ItemStack(net.minecraft.world.item.Items.EXPERIENCE_BOTTLE);
-                    if(insert(c,one,1)!=1)return 0;
-                    c.removeItem(i,1); t.change(2,TankEntity.XP,n,n); c.setChanged(); return 1;
-                }
-                return 0;
-            }
             case NativeCore.TANK_DOWN: {
                 var from=tank(l,origin); var to=tank(l,p);
                 return from!=null&&to!=null&&from.transferTo(to,(int)quantity)>0?1:0;

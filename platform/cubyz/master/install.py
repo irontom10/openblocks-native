@@ -21,6 +21,7 @@ BUILD_CODE = '''\t// OpenBlocks Native: C89 core, no JVM or JNI.
 \t\t\t"src/openblocks_native/core/src/ob_tank.c",
 \t\t\t"src/openblocks_native/core/src/ob_item.c",
 \t\t\t"src/openblocks_native/core/src/ob_interact.c",
+			"src/openblocks_native/core/src/ob_event.c",
 \t\t\t"src/openblocks_native/bridge/ob_cubyz.c",
 \t\t},
 \t\t.flags = &.{"-std=c89", "-pedantic-errors", "-Wall", "-Wextra", "-Werror"},

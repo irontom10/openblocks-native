@@ -3,6 +3,7 @@
 #include "ob_item.h"
 #include "ob_tank.h"
 #include "ob_interact.h"
+#include "ob_event.h"
 #include <assert.h>
 #include <string.h>
 struct mock { int calls, removed, broken, pushed, blocked, op, x,y,z; double quantity; double first,last; };
@@ -25,6 +26,66 @@ static int grave_site(void *v,unsigned int op,int x,int y,int z,int dx,int dy,in
     (void)dx;(void)dy;(void)dz;(void)force;
     assert(op==OB_OP_GRAVE_SITE);++*calls;
     return x==1&&y==0&&z==0;
+}
+struct exchange_mock {int xp,source,room,commits,reject;};
+static int query(void *v,unsigned int op,int x,int y,int z,int slot,int token,int amount)
+{
+    struct exchange_mock *m=v;
+    assert(x==4&&z==6);
+    if(op==OB_Q_FLUID_DRAIN){assert(y==19&&token==OB_TOKEN_XP_FLUID&&amount==160);return m->xp>=amount?amount:0;}
+    assert(y==21);
+    if(op==OB_Q_INVENTORY_SIZE)return 3;
+    if(op==OB_Q_SLOT_COUNT){assert(token==OB_TOKEN_EMPTY_BOTTLE);return slot==1?m->source:0;}
+    if(op==OB_Q_SLOT_ROOM){assert(token==OB_TOKEN_XP_BOTTLE);return slot==2?m->room:0;}
+    return -1;
+}
+static int exchange(void *v,const int plan[OB_EXCHANGE_VALUES])
+{
+    struct exchange_mock *m=v;
+    const int expected[OB_EXCHANGE_VALUES]={4,21,6,1,1,1,2,2,1,4,19,6,3,160};
+    assert(!memcmp(plan,expected,sizeof(expected)));++m->commits;
+    if(m->reject)return 0;
+    --m->source;--m->room;m->xp-=160;return 1;
+}
+static void event_tests(void)
+{
+    double s[OB_ITEM_STATE_VALUES]={0},in[OB_ITEM_INPUT_VALUES]={0},out[OB_ITEM_OUTPUT_VALUES];
+    unsigned int f=OB_F_ALIVE|OB_F_SAME_WORLD|OB_F_SAME_HAND|OB_F_SAME_STACK;
+    struct exchange_mock m={160,1,1,0,0};
+    struct ob_primitive_host_v1 h={OB_PRIMITIVE_ABI_V1,sizeof(h),NULL,query,exchange};
+    h.context=&m;
+    assert(ob_item_event(OB_ITEM_HANG_GLIDER,OB_EVENT_USE,f,s,in,out)==OB_ACT_BIND&&s[0]==1);
+    assert(ob_item_event(OB_ITEM_HANG_GLIDER,OB_EVENT_USE,f&~OB_F_SAME_HAND,s,in,out)==OB_ACT_IDLE);
+    in[5]=-1;in[7]=1;
+    assert(ob_item_event(OB_ITEM_HANG_GLIDER,OB_EVENT_TICK,f|OB_F_GROUND,s,in,out)==OB_ACT_IDLE);
+    assert(ob_item_event(OB_ITEM_HANG_GLIDER,OB_EVENT_TICK,f,s,in,out)==OB_ACT_VELOCITY&&out[0]>0&&out[1]>-1);
+    assert(ob_item_event(OB_ITEM_HANG_GLIDER,OB_EVENT_TICK,f&~OB_F_SAME_STACK,s,in,out)==OB_ACT_CLEAR&&s[0]==0);
+    assert(ob_item_event(OB_ITEM_HANG_GLIDER,OB_EVENT_USE,f,s,in,out)==OB_ACT_BIND);
+    assert(ob_item_event(OB_ITEM_HANG_GLIDER,OB_EVENT_USE,f,s,in,out)==OB_ACT_FOLD&&s[0]==0);
+    assert(ob_item_event(OB_ITEM_PEDOMETER,OB_EVENT_USE,f,s,in,out)==OB_ACT_START);
+    in[0]=3;in[3]=20;
+    assert(ob_item_event(OB_ITEM_PEDOMETER,OB_EVENT_TICK,f,s,in,out)==OB_ACT_IDLE);
+    assert(ob_item_event(OB_ITEM_PEDOMETER,OB_EVENT_USE,f,s,in,out)==OB_ACT_REPORT&&out[0]==3&&out[3]==20);
+    assert(ob_item_event(OB_ITEM_PEDOMETER,OB_EVENT_USE,f|OB_F_SNEAK,s,in,out)==OB_ACT_RESET&&s[0]==0);
+    assert(ob_item_event(OB_ITEM_PEDOMETER,OB_EVENT_USE,f,s,in,out)==OB_ACT_START);
+    assert(ob_item_event(OB_ITEM_PEDOMETER,OB_EVENT_TICK,f&~OB_F_SAME_WORLD,s,in,out)==OB_ACT_CLEAR);
+    assert(ob_item_event(OB_ITEM_TASTY_CLAY,OB_EVENT_USE,f,s,in,out)==OB_ACT_FOOD&&out[0]==1&&out[2]==1);
+    assert(ob_item_event(OB_ITEM_TASTY_CLAY,OB_EVENT_USE,f|OB_F_CREATIVE,s,in,out)==OB_ACT_FOOD&&out[2]==0);
+    in[0]=1027;
+    assert(ob_item_event(OB_ITEM_SPONGE_STICK,OB_EVENT_SOAK_RESULT,f,s,in,out)==OB_ACT_SOAK_EFFECT&&out[0]==0&&out[1]==1&&out[2]==6);
+    assert(ob_item_event(OB_ITEM_SPONGE_STICK,OB_EVENT_SOAK_RESULT,f|OB_F_CREATIVE,s,in,out)==OB_ACT_SOAK_EFFECT&&out[1]==0&&out[2]==6);
+    in[0]=32;assert(ob_item_event(OB_ITEM_SPONGE_STICK,OB_EVENT_SOAK_RESULT,f,s,in,out)==OB_ACT_SOAK_EFFECT&&out[0]==32);
+    assert(ob_item_event(OB_ITEM_WRENCH,OB_EVENT_USE_BLOCK,f,s,in,out)==OB_ACT_ROTATE);
+    assert(ob_item_event(OB_ITEM_XP_BUCKET,OB_EVENT_USE_BLOCK,f,s,in,out)==OB_ACT_FILL_XP&&out[0]==1000);
+    assert(ob_item_event(OB_ITEM_CURSOR,OB_EVENT_USE,f,s,in,out)==OB_ACT_PASS);
+    assert(ob_machine_event(NULL,&h,OB_XP_BOTTLER,4,20,6,0,0,0,0,0)==1&&m.commits==1&&m.xp==0&&m.source==0&&m.room==0);
+    assert(ob_machine_event(NULL,&h,OB_XP_BOTTLER,4,20,6,0,0,0,0,0)==0&&m.commits==1);
+    m.xp=160;m.source=1;
+    assert(ob_machine_event(NULL,&h,OB_XP_BOTTLER,4,20,6,0,0,0,0,0)==0&&m.commits==1);
+    m.room=1;m.reject=1;
+    assert(ob_machine_event(NULL,&h,OB_XP_BOTTLER,4,20,6,0,0,0,0,0)==0&&m.commits==2&&m.xp==160&&m.source==1);
+    assert(ob_machine_event(NULL,&h,OB_XP_BOTTLER,4,INT_MAX,6,0,0,0,0,0)==0);
+    assert(ob_machine_event(NULL,NULL,OB_XP_BOTTLER,4,20,6,0,0,0,0,0)==OB_ERR);
 }
 void machine_tests(void)
 {
@@ -103,6 +164,7 @@ void machine_tests(void)
        assert(ob_mixer(m,0,0)==1 && ob_mixer(m,0,0)==1 && ob_mixer(m,0,0)==0);
       }
     }
+    event_tests();
     h.size=0;assert(ob_machine_run(&h,17,0,0,0,0,0,0,0,0)==OB_ERR);
     ob_tank_init(&a);ob_tank_init(&b);
     assert(ob_tank_quote(&a,1,1,17000,1000)==16000 && a.amount==0);

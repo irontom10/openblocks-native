@@ -3,7 +3,7 @@ CFLAGS ?= -O2
 STRICT = -std=c89 -pedantic-errors -Wall -Wextra -Werror
 JAVA_HOME ?= $(shell dirname $$(dirname $$(readlink -f $$(command -v javac))))
 BUILD ?= build
-CORE = core/src/ob.c core/src/ob_machine.c core/src/ob_tank.c core/src/ob_item.c core/src/ob_interact.c
+CORE = core/src/ob.c core/src/ob_machine.c core/src/ob_tank.c core/src/ob_item.c core/src/ob_interact.c core/src/ob_event.c
 HEADERS = $(wildcard core/include/*.h)
 JAVA = bindings/java/org/openblocks/nativecore/NativeCore.java
 JNI = bindings/jni/ob_jni.c

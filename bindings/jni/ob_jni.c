@@ -207,3 +207,52 @@ JNIEXPORT jint JNICALL Java_org_openblocks_nativecore_NativeCore_elevatorTurn(JN
 { (void)e;(void)c; return (jint)ob_elevator_turn(q,face); }
 JNIEXPORT jint JNICALL Java_org_openblocks_nativecore_NativeCore_elevatorArrivalYaw(JNIEnv *e,jclass c,jint id,jint q)
 { (void)e;(void)c; return (jint)ob_elevator_arrival_yaw((unsigned int)id,q); }
+
+#include "ob_event.h"
+JNIEXPORT jint JNICALL Java_org_openblocks_nativecore_NativeCore_itemEvent(JNIEnv *e,jclass c,jint id,jint event,jint flags,jdoubleArray state,jdoubleArray input,jdoubleArray output)
+{
+    double s[OB_ITEM_STATE_VALUES],in[OB_ITEM_INPUT_VALUES],out[OB_ITEM_OUTPUT_VALUES];
+    int r;
+    (void)c;
+    if(!state||!input||!output||id<0||flags<0||(*e)->GetArrayLength(e,state)!=OB_ITEM_STATE_VALUES||
+       (*e)->GetArrayLength(e,input)!=OB_ITEM_INPUT_VALUES||(*e)->GetArrayLength(e,output)!=OB_ITEM_OUTPUT_VALUES)return OB_ERR;
+    (*e)->GetDoubleArrayRegion(e,state,0,OB_ITEM_STATE_VALUES,s);if((*e)->ExceptionCheck(e))return OB_ERR;
+    (*e)->GetDoubleArrayRegion(e,input,0,OB_ITEM_INPUT_VALUES,in);if((*e)->ExceptionCheck(e))return OB_ERR;
+    r=ob_item_event((unsigned int)id,event,(unsigned int)flags,s,in,out);
+    if(r>=0){(*e)->SetDoubleArrayRegion(e,state,0,OB_ITEM_STATE_VALUES,s);if(!(*e)->ExceptionCheck(e))(*e)->SetDoubleArrayRegion(e,output,0,OB_ITEM_OUTPUT_VALUES,out);}
+    return r;
+}
+struct primitive_bridge { JNIEnv *env; jobject host; jmethodID query,exchange; };
+static int primitive_query(void *v,unsigned int op,int x,int y,int z,int slot,int token,int amount)
+{
+    struct primitive_bridge *b=v;JNIEnv *e=b->env;jint r;
+    if((*e)->ExceptionCheck(e))return OB_ERR;
+    r=(*e)->CallIntMethod(e,b->host,b->query,(jint)op,(jint)x,(jint)y,(jint)z,(jint)slot,(jint)token,(jint)amount);
+    return (*e)->ExceptionCheck(e)?OB_ERR:r;
+}
+static int primitive_exchange(void *v,const int plan[OB_EXCHANGE_VALUES])
+{
+    struct primitive_bridge *b=v;JNIEnv *e=b->env;jintArray a;jint r,j[OB_EXCHANGE_VALUES];int i;
+    if((*e)->ExceptionCheck(e))return OB_ERR;
+    a=(*e)->NewIntArray(e,OB_EXCHANGE_VALUES);if(!a)return OB_ERR;
+    for(i=0;i<OB_EXCHANGE_VALUES;++i)j[i]=(jint)plan[i];
+    (*e)->SetIntArrayRegion(e,a,0,OB_EXCHANGE_VALUES,j);if((*e)->ExceptionCheck(e))return OB_ERR;
+    r=(*e)->CallIntMethod(e,b->host,b->exchange,a);
+    if((*e)->ExceptionCheck(e))return OB_ERR;
+    (*e)->DeleteLocalRef(e,a);return r;
+}
+JNIEXPORT jint JNICALL Java_org_openblocks_nativecore_NativeCore_machineEvent(JNIEnv *e,jclass c,jobject old,jobject obj,jint id,jint x,jint y,jint z,jint dx,jint dy,jint dz,jint prev,jint signal)
+{
+    struct machine_bridge b;struct ob_machine_host_v1 h;
+    struct primitive_bridge p;struct ob_primitive_host_v1 ph;jclass cls;
+    (void)c;
+    if(!old||!obj||id<0||prev<0||signal<0)return OB_ERR;
+    cls=(*e)->GetObjectClass(e,old);if(!cls)return OB_ERR;
+    b.env=e;b.host=old;b.action=(*e)->GetMethodID(e,cls,"action","(IIIIIIID)I");if(!b.action)return OB_ERR;
+    h.version=OB_MACHINE_ABI_V1;h.size=sizeof(h);h.context=&b;h.action=machine_action;
+    cls=(*e)->GetObjectClass(e,obj);if(!cls)return OB_ERR;
+    p.env=e;p.host=obj;p.query=(*e)->GetMethodID(e,cls,"query","(IIIIIII)I");if(!p.query)return OB_ERR;
+    p.exchange=(*e)->GetMethodID(e,cls,"exchange","([I)I");if(!p.exchange)return OB_ERR;
+    ph.version=OB_PRIMITIVE_ABI_V1;ph.size=sizeof(ph);ph.context=&p;ph.query=primitive_query;ph.exchange=primitive_exchange;
+    return ob_machine_event(&h,&ph,(unsigned int)id,x,y,z,dx,dy,dz,(unsigned int)prev,(unsigned int)signal);
+}
