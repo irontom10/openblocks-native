@@ -86,6 +86,24 @@ public final class NativeCore {
     public static native int machinePeriod(int id);
     public static native int machineRun(MachineHost host, int id, int x, int y, int z,
                                        int dx, int dy, int dz, int previous, int signal);
+    // Event ABI. Values mirror ob_event.h; host stores state, never transitions it.
+    public static final int EVENT_USE=1, EVENT_TICK=2, EVENT_USE_BLOCK=3, EVENT_SOAK_RESULT=4;
+    public static final int F_ALIVE=1, F_SAME_WORLD=2, F_SAME_HAND=4, F_SAME_STACK=8,
+        F_SNEAK=16, F_SPECTATOR=32, F_FLYING=64, F_FALL_FLYING=128, F_GROUND=256,
+        F_WATER=512, F_LAVA=1024, F_SLEEP=2048, F_PASSENGER=4096, F_CREATIVE=8192;
+    public static final int ACT_PASS=0, ACT_IDLE=1, ACT_BIND=2, ACT_FOLD=3, ACT_RESET=4,
+        ACT_START=5, ACT_REPORT=6, ACT_VELOCITY=7, ACT_CLEAR=8, ACT_SLIME_QUERY=9,
+        ACT_SOAK=10, ACT_ROTATE=11, ACT_FILL_XP=12, ACT_FOOD=13, ACT_SOAK_EFFECT=14;
+    public static final int ITEM_STATE_VALUES=13, ITEM_INPUT_VALUES=9, ITEM_OUTPUT_VALUES=6;
+    public static native int itemEvent(int id,int event,int flags,double[] state,double[] input,double[] output);
+    public static final int Q_INVENTORY_SIZE=1,Q_SLOT_COUNT=2,Q_SLOT_ROOM=3,Q_FLUID_DRAIN=4;
+    public static final int TOKEN_EMPTY_BOTTLE=1,TOKEN_XP_BOTTLE=2,TOKEN_XP_FLUID=3;
+    public interface PrimitiveHost {
+        int query(int op,int x,int y,int z,int slot,int token,int amount);
+        int exchange(int[] plan);
+    }
+    public static native int machineEvent(MachineHost legacy,PrimitiveHost host,int id,int x,int y,int z,
+                                          int dx,int dy,int dz,int previous,int signal);
     public static native int abiVersion();
     public static native int blockCount();
     public static native String blockName(int id);

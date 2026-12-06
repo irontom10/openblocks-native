@@ -77,7 +77,7 @@ class MachineBlock extends Block {
         if(level.getBlockState(pos).is(this)) level.scheduleTick(pos,this,period);
     }
     private void run(ServerLevel level,BlockPos pos,Direction dir,int previous,int signal) {
-        NativeCore.machineRun((op,x,y,z,dx,dy,dz,force)->action(level,pos,op,x,y,z,dx,dy,dz,force),
+        NativeCore.machineEvent((op,x,y,z,dx,dy,dz,force)->action(level,pos,op,x,y,z,dx,dy,dz,force),MachineActions.primitives(level),
             nativeId,pos.getX(),pos.getY(),pos.getZ(),dir.getStepX(),dir.getStepY(),dir.getStepZ(),previous,signal);
     }
     private static int action(ServerLevel level,BlockPos origin,int op,int x,int y,int z,int dx,int dy,int dz,double force) {

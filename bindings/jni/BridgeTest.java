@@ -12,6 +12,31 @@ public class BridgeTest {
     }
     static void check(boolean result) { if (!result) throw new AssertionError(); }
     public static void main(String[] args) {
+        double[] state=new double[NativeCore.ITEM_STATE_VALUES],input=new double[NativeCore.ITEM_INPUT_VALUES],output=new double[NativeCore.ITEM_OUTPUT_VALUES];
+        int flags=NativeCore.F_ALIVE|NativeCore.F_SAME_WORLD|NativeCore.F_SAME_HAND|NativeCore.F_SAME_STACK;
+        check(NativeCore.itemEvent(NativeCore.HANG_GLIDER,NativeCore.EVENT_USE,flags,state,input,output)==NativeCore.ACT_BIND);
+        input[5]=-1;input[7]=1;
+        check(NativeCore.itemEvent(NativeCore.HANG_GLIDER,NativeCore.EVENT_TICK,flags,state,input,output)==NativeCore.ACT_VELOCITY&&output[1]>-1);
+        check(NativeCore.itemEvent(NativeCore.HANG_GLIDER,NativeCore.EVENT_USE,flags,state,input,output)==NativeCore.ACT_FOLD);
+        check(NativeCore.itemEvent(NativeCore.PEDOMETER,NativeCore.EVENT_USE,flags,state,input,output)==NativeCore.ACT_START);
+        input[0]=3;input[3]=20;
+        check(NativeCore.itemEvent(NativeCore.PEDOMETER,NativeCore.EVENT_USE,flags,state,input,output)==NativeCore.ACT_REPORT&&output[0]==3);
+        check(NativeCore.itemEvent(NativeCore.PEDOMETER,NativeCore.EVENT_USE,flags,new double[1],input,output)==-1);
+        final int[] commits={0};
+        NativeCore.PrimitiveHost primitive=new NativeCore.PrimitiveHost(){
+            public int query(int op,int x,int y,int z,int slot,int token,int amount){
+                check(x==4&&z==6);
+                if(op==NativeCore.Q_FLUID_DRAIN){check(y==19&&amount==160&&token==3);return 160;}
+                check(y==21);
+                if(op==NativeCore.Q_INVENTORY_SIZE)return 3;
+                if(op==NativeCore.Q_SLOT_COUNT)return slot==1?1:0;
+                if(op==NativeCore.Q_SLOT_ROOM)return slot==2?1:0;
+                return -1;
+            }
+            public int exchange(int[] plan){check(java.util.Arrays.equals(plan,new int[]{4,21,6,1,1,1,2,2,1,4,19,6,3,160}));commits[0]++;return 1;}
+        };
+        check(NativeCore.machineEvent((op,x,y,z,dx,dy,dz,q)->{throw new AssertionError("legacy path called");},primitive,NativeCore.XP_BOTTLER,4,20,6,0,0,0,0,0)==1&&commits[0]==1);
+        check(NativeCore.machineEvent((op,x,y,z,dx,dy,dz,q)->1,primitive,NativeCore.BLOCK_BREAKER,4,20,6,1,0,0,0,15)==1);
         World w=new World();
         check(NativeCore.abiVersion()==1 && NativeCore.blockCount()==16);
         check("elevator_white".equals(NativeCore.blockName(1)) && NativeCore.blockName(-1)==null);
