@@ -1,0 +1,31 @@
+# Build products and tool caches
+/build/
+**/build/
+**/.gradle/
+**/run/
+**/.zig-cache/
+**/zig-cache/
+**/zig-out/
+*.o
+*.a
+*.so
+*.dll
+*.dylib
+*.class
+*.jar
+!gradle/wrapper/gradle-wrapper.jar
+!**/gradle/wrapper/gradle-wrapper.jar
+__pycache__/
+*.py[cod]
+
+# IDE, machine-local settings and logs
+.idea/
+.vscode/
+*.iml
+.classpath
+.project
+.settings/
+local.properties
+.env
+*.log
+.DS_Store

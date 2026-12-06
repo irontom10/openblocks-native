@@ -1,0 +1,11 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    "minecraft:clay_ball",
+    "minecraft:sugar"
+  ],
+  "result": {
+    "id": "openblocks_native:tasty_clay",
+    "count": 1
+  }
+}

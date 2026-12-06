@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/cube_bottom_top",
+  "textures": {
+    "side": "openblocks_native:block/elevator_light_gray",
+    "bottom": "openblocks_native:block/elevator_light_gray",
+    "top": "openblocks_native:block/elevator_rotating_light_gray"
+  }
+}

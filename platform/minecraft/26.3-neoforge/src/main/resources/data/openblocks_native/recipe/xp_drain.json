@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "III",
+    "IHI",
+    "III"
+  ],
+  "key": {
+    "I": "minecraft:iron_bars",
+    "H": "minecraft:hopper"
+  },
+  "result": {
+    "id": "openblocks_native:xp_drain",
+    "count": 1
+  }
+}

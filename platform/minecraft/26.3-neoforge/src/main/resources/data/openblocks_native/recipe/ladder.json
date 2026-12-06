@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "LLL",
+    "LTL",
+    "LLL"
+  ],
+  "key": {
+    "L": "minecraft:stick",
+    "T": "minecraft:oak_trapdoor"
+  },
+  "result": {
+    "id": "openblocks_native:ladder",
+    "count": 1
+  }
+}

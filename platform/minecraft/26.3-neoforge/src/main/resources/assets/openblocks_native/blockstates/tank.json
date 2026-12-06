@@ -1,0 +1,117 @@
+{
+  "multipart": [
+    {
+      "apply": {
+        "model": "openblocks_native:block/tank"
+      }
+    },
+    {
+      "when": {
+        "content": "1",
+        "fill": "1"
+      },
+      "apply": {
+        "model": "openblocks_native:block/tank_content_1_1"
+      }
+    },
+    {
+      "when": {
+        "content": "1",
+        "fill": "2"
+      },
+      "apply": {
+        "model": "openblocks_native:block/tank_content_1_2"
+      }
+    },
+    {
+      "when": {
+        "content": "1",
+        "fill": "3"
+      },
+      "apply": {
+        "model": "openblocks_native:block/tank_content_1_3"
+      }
+    },
+    {
+      "when": {
+        "content": "1",
+        "fill": "4"
+      },
+      "apply": {
+        "model": "openblocks_native:block/tank_content_1_4"
+      }
+    },
+    {
+      "when": {
+        "content": "2",
+        "fill": "1"
+      },
+      "apply": {
+        "model": "openblocks_native:block/tank_content_2_1"
+      }
+    },
+    {
+      "when": {
+        "content": "2",
+        "fill": "2"
+      },
+      "apply": {
+        "model": "openblocks_native:block/tank_content_2_2"
+      }
+    },
+    {
+      "when": {
+        "content": "2",
+        "fill": "3"
+      },
+      "apply": {
+        "model": "openblocks_native:block/tank_content_2_3"
+      }
+    },
+    {
+      "when": {
+        "content": "2",
+        "fill": "4"
+      },
+      "apply": {
+        "model": "openblocks_native:block/tank_content_2_4"
+      }
+    },
+    {
+      "when": {
+        "content": "3",
+        "fill": "1"
+      },
+      "apply": {
+        "model": "openblocks_native:block/tank_content_3_1"
+      }
+    },
+    {
+      "when": {
+        "content": "3",
+        "fill": "2"
+      },
+      "apply": {
+        "model": "openblocks_native:block/tank_content_3_2"
+      }
+    },
+    {
+      "when": {
+        "content": "3",
+        "fill": "3"
+      },
+      "apply": {
+        "model": "openblocks_native:block/tank_content_3_3"
+      }
+    },
+    {
+      "when": {
+        "content": "3",
+        "fill": "4"
+      },
+      "apply": {
+        "model": "openblocks_native:block/tank_content_3_4"
+      }
+    }
+  ]
+}

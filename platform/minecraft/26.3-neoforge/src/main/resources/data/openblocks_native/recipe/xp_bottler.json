@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "IGI",
+    "ITI",
+    "IRI"
+  ],
+  "key": {
+    "I": "minecraft:iron_ingot",
+    "G": "minecraft:glass_bottle",
+    "T": "openblocks_native:tank",
+    "R": "minecraft:redstone"
+  },
+  "result": {
+    "id": "openblocks_native:xp_bottler",
+    "count": 1
+  }
+}

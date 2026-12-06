@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "IRI",
+    "CBC",
+    "III"
+  ],
+  "key": {
+    "I": "minecraft:iron_ingot",
+    "R": "minecraft:redstone",
+    "C": "minecraft:cyan_dye",
+    "B": "minecraft:bucket"
+  },
+  "result": {
+    "id": "openblocks_native:paint_mixer",
+    "count": 1
+  }
+}

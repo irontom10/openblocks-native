@@ -1,0 +1,27 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "openblocks_native:block/item_dropper"
+    },
+    "facing=south": {
+      "model": "openblocks_native:block/item_dropper",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "openblocks_native:block/item_dropper",
+      "y": 270
+    },
+    "facing=east": {
+      "model": "openblocks_native:block/item_dropper",
+      "y": 90
+    },
+    "facing=up": {
+      "model": "openblocks_native:block/item_dropper",
+      "x": 270
+    },
+    "facing=down": {
+      "model": "openblocks_native:block/item_dropper",
+      "x": 90
+    }
+  }
+}

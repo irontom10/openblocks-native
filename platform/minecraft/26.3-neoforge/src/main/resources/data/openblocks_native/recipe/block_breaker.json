@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "III",
+    "RPR",
+    "III"
+  ],
+  "key": {
+    "I": "minecraft:iron_ingot",
+    "R": "minecraft:redstone",
+    "P": "minecraft:iron_pickaxe"
+  },
+  "result": {
+    "id": "openblocks_native:block_breaker",
+    "count": 1
+  }
+}

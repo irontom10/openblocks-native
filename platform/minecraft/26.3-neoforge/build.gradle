@@ -1,0 +1,41 @@
+plugins {
+    id 'java-library'
+    id 'net.neoforged.moddev' version '2.0.149'
+}
+version = '0.6.2-alpha'
+group = 'org.openblocks'
+java.toolchain.languageVersion = JavaLanguageVersion.of(25)
+base.archivesName = 'openblocks-native'
+def root = file('../../..')
+sourceSets.main.java.srcDir(new File(root, 'bindings/java'))
+sourceSets.main.resources.srcDir(layout.buildDirectory.dir('generated/native'))
+neoForge {
+    version = providers.gradleProperty('neo_version').getOrElse('26.3.0.119')
+    runs {
+        client { client() }
+        server { server(); programArgument '--nogui' }
+    }
+    mods { openblocks_native { sourceSet(sourceSets.main) } }
+}
+def arch = System.getProperty('os.arch')
+arch = arch == 'amd64' ? 'x86_64' : arch == 'arm64' ? 'aarch64' : arch
+// First build target is Linux. Other platforms can supply a prebuilt native library.
+def nativePlatform = providers.gradleProperty('native_platform').getOrElse('linux-' + arch)
+def nativeName = providers.gradleProperty('native_name').getOrElse('libopenblocks_jni.so')
+def supplied = providers.gradleProperty('native_library')
+tasks.register('buildNative', Exec) {
+    onlyIf { !supplied.isPresent() }
+    workingDir root
+    commandLine 'make', 'jni'
+    environment 'JAVA_HOME', javaToolchains.launcherFor(java.toolchain).get().metadata.installationPath.asFile.absolutePath
+    inputs.files(fileTree(new File(root,'core')),fileTree(new File(root,'bindings')))
+    outputs.file(new File(root,'build/libopenblocks_jni.so'))
+    doFirst { if (!System.getProperty('os.name').toLowerCase().startsWith('linux')) throw new GradleException('Provide -Pnative_library, -Pnative_platform and -Pnative_name for this host') }
+}
+tasks.register('bundleNative', Copy) {
+    dependsOn 'buildNative'
+    from(supplied.isPresent() ? file(supplied.get()) : new File(root,'build/libopenblocks_jni.so'))
+    into(layout.buildDirectory.dir('generated/native/native/' + nativePlatform))
+    rename { nativeName }
+}
+tasks.named('processResources') { dependsOn 'bundleNative' }

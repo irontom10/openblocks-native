@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "SLS",
+    "LWL",
+    "SLS"
+  ],
+  "key": {
+    "S": "minecraft:sponge",
+    "L": "minecraft:slime_ball",
+    "W": "minecraft:white_wool"
+  },
+  "result": {
+    "id": "openblocks_native:sponge",
+    "count": 1
+  }
+}

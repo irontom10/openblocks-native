@@ -1,0 +1,8 @@
+{
+  "elevator.activate": {
+    "category": "block",
+    "sounds": [
+      "teleport"
+    ]
+  }
+}

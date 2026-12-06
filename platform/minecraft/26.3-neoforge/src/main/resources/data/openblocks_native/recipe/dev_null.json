@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "OOO",
+    "OCO",
+    "OOO"
+  ],
+  "key": {
+    "O": "minecraft:obsidian",
+    "C": "minecraft:chest"
+  },
+  "result": {
+    "id": "openblocks_native:dev_null",
+    "count": 1
+  }
+}

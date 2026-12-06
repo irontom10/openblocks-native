@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "WIW",
+    "WEW",
+    "WIW"
+  ],
+  "key": {
+    "W": "#minecraft:wool",
+    "I": "#c:ingots/iron",
+    "E": "minecraft:ender_pearl"
+  },
+  "result": {
+    "id": "openblocks_native:elevator_rotating_white",
+    "count": 1
+  }
+}

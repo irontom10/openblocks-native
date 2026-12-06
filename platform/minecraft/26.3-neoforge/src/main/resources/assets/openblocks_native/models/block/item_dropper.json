@@ -1,0 +1,12 @@
+{
+  "parent": "minecraft:block/cube",
+  "textures": {
+    "down": "openblocks_native:block/item_dropper",
+    "up": "openblocks_native:block/item_dropper",
+    "west": "openblocks_native:block/item_dropper",
+    "east": "openblocks_native:block/item_dropper",
+    "particle": "openblocks_native:block/item_dropper",
+    "north": "openblocks_native:block/item_dropper_front",
+    "south": "openblocks_native:block/item_dropper"
+  }
+}

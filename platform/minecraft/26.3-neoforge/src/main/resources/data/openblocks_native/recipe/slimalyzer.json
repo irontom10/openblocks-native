@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "SRS",
+    "RCR",
+    "SRS"
+  ],
+  "key": {
+    "S": "minecraft:slime_ball",
+    "R": "minecraft:redstone",
+    "C": "minecraft:compass"
+  },
+  "result": {
+    "id": "openblocks_native:slimalyzer",
+    "count": 1
+  }
+}

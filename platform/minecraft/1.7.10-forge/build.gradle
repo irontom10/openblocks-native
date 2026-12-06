@@ -1,0 +1,34 @@
+buildscript {
+    repositories { mavenCentral(); maven { url = 'https://maven.minecraftforge.net/' } }
+    dependencies { classpath 'com.anatawa12.forge:ForgeGradle:1.2-1.1.+' }
+}
+apply plugin: 'forge'
+version = '0.6.2-alpha'
+group = 'org.openblocks'
+archivesBaseName = 'openblocks-native-1.7.10'
+sourceCompatibility = 1.8
+targetCompatibility = 1.8
+minecraft { version = '1.7.10-10.13.4.1614-1.7.10'; runDir = 'run' }
+def root = file('../../..')
+sourceSets.main.java.srcDir new File(root, 'bindings/java')
+sourceSets.main.resources.srcDir "$buildDir/generated/native"
+def arch = System.getProperty('os.arch')
+arch = arch == 'amd64' ? 'x86_64' : arch == 'arm64' ? 'aarch64' : arch
+def platform = project.findProperty('native_platform') ?: 'linux-' + arch
+def name = project.findProperty('native_name') ?: 'libopenblocks_jni.so'
+def supplied = project.findProperty('native_library')
+task buildNative(type: Exec) {
+    onlyIf { !supplied }
+    workingDir root
+    commandLine 'make', 'BUILD=build/forge1710', 'jni'
+    environment 'JAVA_HOME', System.getProperty('java.home').replaceFirst('/jre$', '')
+    inputs.files(fileTree(new File(root,'core')),fileTree(new File(root,'bindings')),new File(root,'Makefile'))
+    outputs.file(new File(root,'build/forge1710/libopenblocks_jni.so'))
+    doFirst { if (!System.getProperty('os.name').toLowerCase().startsWith('linux')) throw new GradleException('Supply -Pnative_library, -Pnative_platform and -Pnative_name') }
+}
+task bundleNative(type: Copy, dependsOn: buildNative) {
+    from(supplied ? file(supplied) : new File(root,'build/forge1710/libopenblocks_jni.so'))
+    into "$buildDir/generated/native/native/$platform"
+    rename { name }
+}
+processResources.dependsOn bundleNative

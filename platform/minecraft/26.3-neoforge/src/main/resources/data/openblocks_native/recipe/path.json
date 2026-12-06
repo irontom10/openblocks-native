@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "GGG"
+  ],
+  "key": {
+    "G": "minecraft:gravel"
+  },
+  "result": {
+    "id": "openblocks_native:path",
+    "count": 6
+  }
+}

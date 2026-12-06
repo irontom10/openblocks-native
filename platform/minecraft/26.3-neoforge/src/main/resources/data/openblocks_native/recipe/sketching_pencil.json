@@ -1,0 +1,15 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "C",
+    "S"
+  ],
+  "key": {
+    "C": "minecraft:charcoal",
+    "S": "minecraft:stick"
+  },
+  "result": {
+    "id": "openblocks_native:sketching_pencil",
+    "count": 1
+  }
+}

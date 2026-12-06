@@ -1,0 +1,27 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "openblocks_native:block/fan"
+    },
+    "facing=south": {
+      "model": "openblocks_native:block/fan",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "openblocks_native:block/fan",
+      "y": 270
+    },
+    "facing=east": {
+      "model": "openblocks_native:block/fan",
+      "y": 90
+    },
+    "facing=up": {
+      "model": "openblocks_native:block/fan",
+      "x": 270
+    },
+    "facing=down": {
+      "model": "openblocks_native:block/fan",
+      "x": 90
+    }
+  }
+}

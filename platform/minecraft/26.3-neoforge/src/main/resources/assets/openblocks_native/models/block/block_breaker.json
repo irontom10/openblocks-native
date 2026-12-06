@@ -1,0 +1,12 @@
+{
+  "parent": "minecraft:block/cube",
+  "textures": {
+    "down": "openblocks_native:block/block_breaker_side",
+    "up": "openblocks_native:block/block_breaker_side",
+    "west": "openblocks_native:block/block_breaker_side",
+    "east": "openblocks_native:block/block_breaker_side",
+    "particle": "openblocks_native:block/block_breaker_side",
+    "north": "openblocks_native:block/block_breaker_inactive",
+    "south": "openblocks_native:block/block_breaker_back"
+  }
+}

@@ -1,0 +1,12 @@
+.{
+    .tags = .{.mineable, .openblocks},
+    .blockHealth = 4,
+    .drops = .{.{.items = .{.auto}}},
+    .model = "cubyz:cube",
+    .texture = "openblocks_native:block_breaker",
+    .item = .{.stackSize = 64},
+    .rotation = "cubyz:direction",
+    .onInteract = .{.type = "openblocks_use"},
+    .texture0 = "openblocks_native:block_breaker_front",
+    .texture1 = "openblocks_native:block_breaker_back",
+}

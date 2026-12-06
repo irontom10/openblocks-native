@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "III",
+    "IDI",
+    "IRI"
+  ],
+  "key": {
+    "I": "minecraft:iron_ingot",
+    "D": "minecraft:dropper",
+    "R": "minecraft:redstone"
+  },
+  "result": {
+    "id": "openblocks_native:item_dropper",
+    "count": 1
+  }
+}

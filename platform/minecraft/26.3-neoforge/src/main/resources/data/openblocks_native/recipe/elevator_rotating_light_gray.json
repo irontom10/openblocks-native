@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    "openblocks_native:elevator_light_gray",
+    "#c:ingots/iron",
+    "#c:ingots/iron"
+  ],
+  "result": {
+    "id": "openblocks_native:elevator_rotating_white",
+    "count": 1
+  }
+}

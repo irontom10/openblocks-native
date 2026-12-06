@@ -1,0 +1,20 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "openblocks_native:block/elevator_rotating_gray",
+      "y": 180
+    },
+    "facing=east": {
+      "model": "openblocks_native:block/elevator_rotating_gray",
+      "y": 270
+    },
+    "facing=south": {
+      "model": "openblocks_native:block/elevator_rotating_gray",
+      "y": 0
+    },
+    "facing=west": {
+      "model": "openblocks_native:block/elevator_rotating_gray",
+      "y": 90
+    }
+  }
+}

@@ -1,0 +1,10 @@
+.{
+    .tags = .{.mineable, .openblocks},
+    .blockHealth = 4,
+    .drops = .{.{.items = .{.auto}}},
+    .model = "cubyz:cube",
+    .texture = "openblocks_native:elevator_light_blue",
+    .texture_top = "openblocks_native:elevator_rotating_light_blue",
+    .item = .{.stackSize = 64},
+    .rotation = "cubyz:planar",
+}

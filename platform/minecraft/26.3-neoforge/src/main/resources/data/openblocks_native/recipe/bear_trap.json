@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "I I",
+    "IPI",
+    "III"
+  ],
+  "key": {
+    "I": "minecraft:iron_ingot",
+    "P": "minecraft:stone_pressure_plate"
+  },
+  "result": {
+    "id": "openblocks_native:bear_trap",
+    "count": 1
+  }
+}

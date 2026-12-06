@@ -1,0 +1,11 @@
+.{
+    .tags = .{.mineable, .openblocks},
+    .blockHealth = 4,
+    .drops = .{.{.items = .{.auto}}},
+    .model = "cubyz:cube",
+    .texture = "openblocks_native:scaffolding",
+    .item = .{.stackSize = 64},
+    .transparent = true,
+    .hasBackFace = true,
+    .onTick = .{.type = "openblocks_tick"},
+}

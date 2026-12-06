@@ -1,0 +1,108 @@
+{
+  "parent": "minecraft:block/block",
+  "textures": {
+    "north": "openblocks_native:block/paint_can_front",
+    "east": "openblocks_native:block/paint_can_left",
+    "south": "openblocks_native:block/paint_can_side",
+    "west": "openblocks_native:block/paint_can_right",
+    "down": "openblocks_native:block/paint_can_bottom",
+    "up": "openblocks_native:block/paint_can_top",
+    "spill": "openblocks_native:block/paint_can_side2",
+    "particle": "openblocks_native:block/paint_can_side"
+  },
+  "elements": [
+    {
+      "from": [
+        4,
+        0,
+        4
+      ],
+      "to": [
+        12,
+        11,
+        12
+      ],
+      "faces": {
+        "north": {
+          "texture": "#north",
+          "uv": [
+            4,
+            5,
+            12,
+            16
+          ]
+        },
+        "east": {
+          "texture": "#east",
+          "uv": [
+            4,
+            5,
+            12,
+            16
+          ]
+        },
+        "south": {
+          "texture": "#south",
+          "uv": [
+            4,
+            5,
+            12,
+            16
+          ]
+        },
+        "west": {
+          "texture": "#west",
+          "uv": [
+            4,
+            5,
+            12,
+            16
+          ]
+        },
+        "down": {
+          "texture": "#down",
+          "uv": [
+            4,
+            4,
+            12,
+            12
+          ]
+        }
+      }
+    },
+    {
+      "from": [
+        4,
+        0,
+        4
+      ],
+      "to": [
+        12,
+        11,
+        12
+      ],
+      "faces": {
+        "south": {
+          "texture": "#spill",
+          "uv": [
+            4,
+            5,
+            12,
+            16
+          ],
+          "tintindex": 0
+        },
+        "up": {
+          "texture": "#up",
+          "uv": [
+            4,
+            4,
+            12,
+            12
+          ],
+          "tintindex": 0
+        }
+      }
+    }
+  ]
+}

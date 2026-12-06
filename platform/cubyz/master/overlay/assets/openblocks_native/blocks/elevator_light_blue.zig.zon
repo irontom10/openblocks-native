@@ -1,0 +1,8 @@
+.{
+    .tags = .{.mineable, .openblocks},
+    .blockHealth = 4,
+    .drops = .{.{.items = .{.auto}}},
+    .model = "cubyz:cube",
+    .texture = "openblocks_native:elevator_light_blue",
+    .item = .{.stackSize = 64},
+}
