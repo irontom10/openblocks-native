@@ -39,30 +39,28 @@ make -C platform/cubyz/master test
 
 ### Minecraft 1.7.10
 
-Requires **JDK 8 and Gradle 4.4.1**; do not use modern system Gradle for this backend. The following commands assume a POSIX shell and an independently installed Gradle 4.4.1.
+Requires **JDK 8 and Gradle 4.4.1**; do not use modern system Gradle for this backend. The launch script selects the legacy toolchain without changing your shell environment.
 
 ```sh
-export JAVA_HOME=/path/to/jdk8
-export PATH="$JAVA_HOME/bin:$PATH"
-cd platform/minecraft/1.7.10-forge
-/path/to/gradle-4.4.1/bin/gradle setupDecompWorkspace
-/path/to/gradle-4.4.1/bin/gradle build
-/path/to/gradle-4.4.1/bin/gradle runClient
+./run-1.7.10.sh setupDecompWorkspace # first setup only
+./run-1.7.10.sh build
+./run-1.7.10.sh
 ```
+
+Override the defaults with `OB_JAVA8_HOME` and `OB_GRADLE1710` if installed elsewhere.
 
 ### Minecraft 26.3
 
 Requires **JDK 25** and compatible modern Gradle (see the NeoForge MDK). A Gradle wrapper is not bundled.
 
 ```sh
-export JAVA_HOME=/path/to/jdk25
-export PATH="$JAVA_HOME/bin:$PATH"
-cd platform/minecraft/26.3-neoforge
-gradle build
-gradle runClient
+./run-26.3.sh build
+./run-26.3.sh
 ```
 
-Both Minecraft adapters package the Linux JNI library for the host architecture. Use matching client/server JARs. The adapters have separate build directories and share the core. See the [legacy backend notes](platform/minecraft/1.7.10-forge/README.md) and [historical development notes](docs/DEVELOPMENT-HISTORY.md) for platform-specific options.
+Override the defaults with `OB_JAVA25_HOME` and `OB_GRADLE263` if installed elsewhere. Both scripts accept Gradle task arguments, including `runServer`.
+
+Both Minecraft adapters package the Linux JNI library for the host architecture. Use matching client/server JARs. The adapters have separate build directories and share the core. For another OS or architecture, supply a prebuilt JNI library with `-Pnative_library=/absolute/path/to/library -Pnative_platform=windows-x86_64 -Pnative_name=openblocks_jni.dll` (adjust for the target; untested). `-Dopenblocks.native.path=/absolute/path/to/library` overrides resource extraction. See the [legacy backend notes](platform/minecraft/1.7.10-forge/README.md) for additional options.
 
 ### Cubyz
 

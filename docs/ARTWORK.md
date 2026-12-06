@@ -33,3 +33,5 @@ Additional original PNGs from OpenMods/OpenBlocks master, `src/main/resources/as
 E02: OpenMods/OpenBlocks 1.7.10 `src/main/resources/assets/openblocks/textures/blocks/elevator_rot.png`, exact Git blob `51229e8a1b6562b55281f48d8025af54658e9366`. Legacy top icon rotations and modern/Cubyz RGB variants derived from that original asset.
 
 E01/E02 also reference OpenModsLib 1.7.10 for the original color palette, movement handling and orientation rules. Its MIT notice is retained in LICENSE-OpenModsLib.txt. Both original upstream notices were checked against the 1.7.10 and master branches.
+
+Repository cleanup: legacy 1.7.10 elevators use a single original grayscale side texture with runtime tint, plus four rotated top icons for rotating elevators. The superseded 32 baked color PNGs are not needed by that backend. NeoForge and Cubyz retain their baked color assets. The original rotating source PNG is retained for provenance.
